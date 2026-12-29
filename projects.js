@@ -233,8 +233,20 @@ const professionalProjects = [
 
 function projectCard(project) {
   const card = element('article', 'card');
-  const icon = element('div', 'card-icon', project.icon);
-  icon.setAttribute('aria-hidden', 'true');
+  const illustrations = {
+    'joboro-ai': 'agents',
+    'dashboard-studio': 'charts',
+    recruitment: 'agents',
+    'legal-assistant': 'retrieval',
+    'support-assistant': 'conversation',
+    'interview-platform': 'conversation',
+    'business-intelligence': 'charts',
+    'erp-warehouse': 'retrieval',
+  };
+  const visual = project.key ? element('div', 'card-cover card-cover-' + illustrations[project.key]) :
+    element('div', 'card-icon', project.icon);
+  visual.setAttribute('aria-hidden', 'true');
+  if (project.key) card.id = project.key;
   const tags = element('ul', 'tags');
   for (const name of project.stack) tags.append(element('li', '', name));
   const actions = element('div', 'card-actions');
@@ -246,7 +258,7 @@ function projectCard(project) {
     actions.append(link);
   }
   if (project.productUrl) actions.append(productLink(project));
-  card.append(icon, element('h3', '', project.title));
+  card.append(visual, element('h3', '', project.title));
   if (project.role) card.append(element('p', 'project-role', project.role));
   card.append(element('p', '', project.description), tags, actions);
   return card;
