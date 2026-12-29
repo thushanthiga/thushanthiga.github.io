@@ -6,9 +6,9 @@
   <meta name="description" content="Thushanthiga Sivalingam’s AI engineering portfolio, including professional projects, experience, CV, and public GitHub work.">
   <title>Thushanthiga Sivalingam | AI Engineer</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=mobile">
+  <link rel="stylesheet" href="style.css?v=video">
   <script defer src="tour-data.js"></script>
-  <script defer src="projects.js?v=mobile"></script>
+  <script defer src="projects.js?v=video"></script>
 </head>
 <body id="top" class="portfolio-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -121,19 +121,20 @@
         <p class="eyebrow" id="tour-kind"></p>
         <h2 id="tour-title"></h2>
       </div>
-      <form method="dialog"><button class="tour-close" type="submit" aria-label="Close project tour" autofocus>×</button></form>
+      <form method="dialog"><button class="tour-close" type="submit" aria-label="Close project video" autofocus>×</button></form>
     </header>
     <div class="tour-content">
-      <ol class="tour-steps" id="tour-steps" aria-label="Tour steps"></ol>
-      <div class="tour-stage" id="tour-stage" aria-live="polite" aria-atomic="true"></div>
+      <video class="tour-video" id="tour-video" controls playsinline muted preload="metadata">
+        Your browser does not support embedded video.
+      </video>
+      <p class="tour-status" id="tour-status" role="status" hidden></p>
+      <details class="tour-transcript" id="tour-transcript">
+        <summary>Read the workflow</summary>
+        <ol id="tour-description"></ol>
+      </details>
     </div>
     <footer class="tour-footer">
       <div id="tour-source"></div>
-      <div class="tour-controls" id="tour-controls">
-        <button class="tour-control" type="button" id="tour-back">Back</button>
-        <button class="tour-control" type="button" id="tour-play">Play tour</button>
-        <button class="tour-launch" type="button" id="tour-next">Next step <span aria-hidden="true">→</span></button>
-      </div>
     </footer>
   </dialog>
 </body>

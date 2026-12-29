@@ -78,91 +78,55 @@ function demoLink(project) {
 const tour = document.getElementById('tour');
 const tourTitle = document.getElementById('tour-title');
 const tourKind = document.getElementById('tour-kind');
-const tourSteps = document.getElementById('tour-steps');
-const tourStage = document.getElementById('tour-stage');
+const tourVideo = document.getElementById('tour-video');
+const tourDescription = document.getElementById('tour-description');
+const tourTranscript = document.getElementById('tour-transcript');
 const tourSource = document.getElementById('tour-source');
-const tourControls = document.getElementById('tour-controls');
-const tourBack = document.getElementById('tour-back');
-const tourNext = document.getElementById('tour-next');
-const tourPlay = document.getElementById('tour-play');
+const tourStatus = document.getElementById('tour-status');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-let activeSteps = [];
-let activeStep = 0;
-let playback = null;
-
-function stopPlayback() {
-  clearTimeout(playback);
-  playback = null;
-  tourPlay.textContent = 'Play tour';
-  tour.classList.remove('is-playing');
-}
-
-function showStep(index) {
-  activeStep = index;
-  const [title, description] = activeSteps[index];
-  const step = element('div', 'tour-step-copy');
-  step.append(
-    element('p', 'tour-step-count', 'Step ' + (index + 1) + ' of ' + activeSteps.length),
-    element('h3', '', title),
-    element('p', 'tour-explanation', description),
-  );
-  tourStage.replaceChildren(step);
-  [...tourSteps.children].forEach((item, stepIndex) => {
-    const button = item.firstElementChild;
-    if (stepIndex === index) button.setAttribute('aria-current', 'step');
-    else button.removeAttribute('aria-current');
-  });
-  tourBack.disabled = index === 0;
-  const lastStep = index === activeSteps.length - 1;
-  tourNext.firstChild.textContent = lastStep ? 'Replay ' : 'Next step ';
-  if (lastStep) stopPlayback();
-}
-
-function scheduleNextStep() {
-  playback = setTimeout(() => {
-    showStep(activeStep + 1);
-    if (playback !== null) scheduleNextStep();
-  }, 6500);
-}
 
 function openTour(project) {
-  stopPlayback();
-  activeSteps = projectTours[project.repo || project.key] || [];
+  const key = project.repo || project.key;
+  const steps = projectTours[key] || [];
   tourTitle.textContent = project.title;
-  tourKind.textContent = project.role || (project.repo ? 'Project tour' : 'Professional project overview');
+  tourKind.textContent = project.role || (steps.length ? 'Project video' : 'Repository status');
   tourSource.replaceChildren();
   if (project.repo) tourSource.append(repositoryLink(project, 'View source on GitHub', 'card-link'));
   if (project.demoUrl) tourSource.append(demoLink(project));
   else if (project.productUrl) tourSource.append(productLink(project));
-  tourControls.hidden = activeSteps.length < 2;
-  tourSteps.hidden = !activeSteps.length;
-  tourSteps.replaceChildren();
-  for (const [index, [title]] of activeSteps.entries()) {
+
+  tourTranscript.open = false;
+  tourTranscript.hidden = !steps.length;
+  tourDescription.replaceChildren();
+  for (const [title, description] of steps) {
     const item = element('li');
-    const step = element('button', 'tour-step-button');
-    step.type = 'button';
-    const number = element('span', 'tour-step-number', String(index + 1).padStart(2, '0'));
-    number.setAttribute('aria-hidden', 'true');
-    step.append(number, element('span', '', title));
-    step.addEventListener('click', () => {
-      stopPlayback();
-      showStep(index);
-    });
-    item.append(step);
-    tourSteps.append(item);
+    item.append(element('strong', '', title), element('p', '', description));
+    tourDescription.append(item);
   }
-  if (activeSteps.length) showStep(0);
-  else {
-    const empty = element('div', 'tour-step-copy');
-    empty.append(
-      element('h3', '', 'Empty public repository'),
-      element('p', 'tour-explanation', 'GitHub lists this repository without files or documentation. A project workflow isn’t available from the public source.'),
-    );
-    tourStage.replaceChildren(empty);
-  }
-  tourPlay.hidden = motionPreference.matches;
+
+  tourStatus.hidden = Boolean(steps.length);
+  tourStatus.textContent = steps.length ? '' : 'This public repository has no files or documentation to demonstrate.';
+  tourVideo.hidden = !steps.length;
   tour.showModal();
+  if (steps.length) {
+    tourVideo.setAttribute('aria-label', 'Illustrated workflow for ' + project.title);
+    tourVideo.src = 'tour-' + encodeURIComponent(key) + '.mp4';
+    if (!motionPreference.matches) tourVideo.play().catch(() => {});
+  }
 }
+
+tourVideo.addEventListener('error', () => {
+  if (!tour.open || !tourVideo.hasAttribute('src')) return;
+  tourStatus.textContent = 'The video could not load. The workflow is available below.';
+  tourStatus.hidden = false;
+  tourTranscript.open = true;
+});
+
+tour.addEventListener('close', () => {
+  tourVideo.pause();
+  tourVideo.removeAttribute('src');
+  tourVideo.load();
+});
 
 function tourButton(project, label, className) {
   const button = element('button', className, label + ' ');
@@ -174,30 +138,6 @@ function tourButton(project, label, className) {
   button.addEventListener('click', () => openTour(project));
   return button;
 }
-
-tourBack.addEventListener('click', () => {
-  stopPlayback();
-  showStep(activeStep - 1);
-});
-tourNext.addEventListener('click', () => {
-  stopPlayback();
-  showStep((activeStep + 1) % activeSteps.length);
-});
-tourPlay.addEventListener('click', () => {
-  if (playback !== null) {
-    stopPlayback();
-    return;
-  }
-  if (activeStep === activeSteps.length - 1) showStep(0);
-  tourPlay.textContent = 'Pause tour';
-  tour.classList.add('is-playing');
-  scheduleNextStep();
-});
-tour.addEventListener('close', stopPlayback);
-motionPreference.addEventListener('change', () => {
-  tourPlay.hidden = motionPreference.matches;
-  if (motionPreference.matches) stopPlayback();
-});
 
 const professionalProjects = [
   { key: 'joboro-ai', title: 'Joboro AI', role: 'AI Lead · Apptimus Tech',
@@ -237,7 +177,7 @@ function projectCard(project) {
   for (const name of project.stack) tags.append(element('li', '', name));
   const actions = element('div', 'card-actions');
   if (project.demoUrl) actions.append(demoLink(project));
-  actions.append(tourButton(project, 'Take the tour', project.demoUrl ? 'tour-control' : 'tour-launch'));
+  actions.append(tourButton(project, 'Watch video', project.demoUrl ? 'tour-control' : 'tour-launch'));
   if (project.repo) {
     const link = repositoryLink(project, 'View repository', 'card-link');
     link.setAttribute('aria-label', 'View ' + project.title + ' repository on GitHub');
@@ -281,7 +221,7 @@ function renderArchive() {
     const meta = element('div', 'repo-meta');
     meta.append(
       element('span', 'topic', topics[project.topic]),
-      tourButton(project, project.topic === 6 ? 'Status' : 'Tour', 'repo-tour'),
+      tourButton(project, project.topic === 6 ? 'Status' : 'Video', 'repo-tour'),
     );
     row.append(body, meta);
     archive.append(row);
