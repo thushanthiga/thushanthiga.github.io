@@ -68,6 +68,13 @@ function productLink(project) {
   return link;
 }
 
+function demoLink(project) {
+  const link = element('a', 'tour-launch', 'Try the demo →');
+  link.href = project.demoUrl;
+  link.setAttribute('aria-label', 'Try the ' + project.title + ' demo');
+  return link;
+}
+
 const tour = document.getElementById('tour');
 const tourTitle = document.getElementById('tour-title');
 const tourKind = document.getElementById('tour-kind');
@@ -126,7 +133,8 @@ function openTour(project) {
   tourKind.textContent = project.role || (project.repo ? 'Project tour' : 'Professional project overview');
   tourSource.replaceChildren();
   if (project.repo) tourSource.append(repositoryLink(project, 'View source on GitHub', 'card-link'));
-  if (project.productUrl) tourSource.append(productLink(project));
+  if (project.demoUrl) tourSource.append(demoLink(project));
+  else if (project.productUrl) tourSource.append(productLink(project));
   tourControls.hidden = activeSteps.length < 2;
   tourSteps.hidden = !activeSteps.length;
   tourSteps.replaceChildren();
@@ -198,8 +206,9 @@ const professionalProjects = [
     stack: ['AI agents', 'Applicant tracking', 'Conversational AI'],
     productUrl: 'https://joboro.ai/', productLabel: 'Visit Joboro AI' },
   { key: 'dashboard-studio', title: 'Dashboard Studio', icon: '▥', role: 'Sole project owner · Apptimus Tech',
-    description: 'I built and handled this visual dashboard project end to end. The link opens the dashboard in the live application.',
+    description: 'I built and delivered this visual dashboard project end to end. Try the interactive preview with sample data.',
     stack: ['Visual dashboards'],
+    demoUrl: 'dashboard-demo.html',
     productUrl: 'https://web-gen-ai.apptimus.lk/dashboards/7f035194-df6c-4dff-8664-37b7a7b93f4a',
     productLabel: 'Open dashboard (sign-in required)' },
   { key: 'recruitment', title: 'Multi-Agent Recruitment System', icon: '⌘',
@@ -229,7 +238,8 @@ function projectCard(project) {
   const tags = element('ul', 'tags');
   for (const name of project.stack) tags.append(element('li', '', name));
   const actions = element('div', 'card-actions');
-  actions.append(tourButton(project, 'Take the tour', 'tour-launch'));
+  if (project.demoUrl) actions.append(demoLink(project));
+  actions.append(tourButton(project, 'Take the tour', project.demoUrl ? 'tour-control' : 'tour-launch'));
   if (project.repo) {
     const link = repositoryLink(project, 'View repository', 'card-link');
     link.setAttribute('aria-label', 'View ' + project.title + ' repository on GitHub');

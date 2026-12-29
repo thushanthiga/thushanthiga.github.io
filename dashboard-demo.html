@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a sample-data demonstration of Thushanthiga Sivalingam’s Dashboard Studio project.">
+  <title>Dashboard Studio Demo | Thushanthiga Sivalingam</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .demo { padding-block: 52px 65px; }
+    .demo h1 { font-size: clamp(38px, 6.8vw, 78px); }
+    .demo .lead { max-width: 760px; margin-top: 16px; }
+    .studio { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; margin-top: 25px; }
+    .studio-config, .studio-output { border: 1px solid var(--line); border-radius: 10px; background: var(--white); padding: 20px; }
+    .studio-config { align-self: start; background: #eef1e8; }
+    .studio h2 { font-size: 23px; letter-spacing: -.035em; }
+    .studio label { display: grid; gap: 5px; margin-top: 14px; font-size: 13px; font-weight: 700; }
+    .studio select { width: 100%; padding: 8px; border: 1px solid #9eb3a4; border-radius: 5px; color: var(--ink); background: var(--white); font: inherit; }
+    .studio-config button { width: 100%; margin-top: 15px; padding: 9px; }
+    .studio-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 15px; }
+    .studio-note { color: var(--muted); font: 700 11px/1.5 var(--mono); margin-top: 5px; }
+    .studio-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+    .studio-metrics div { padding: 10px; background: #eef1e8; border-radius: 6px; }
+    .studio-metrics dt { color: var(--muted); font-size: 12px; }
+    .studio-metrics dd { font-size: clamp(15px, 2.5vw, 24px); font-weight: 750; margin: 2px 0 0; }
+    .studio-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, 2vw, 17px); margin: 0; padding: 12px 0 0; list-style: none; }
+    .studio-chart li { display: grid; grid-template-rows: 135px auto; text-align: center; gap: 7px; min-width: 0; }
+    .studio-bar { display: flex; align-items: end; justify-content: center; }
+    .studio-column { display: flex; align-items: start; justify-content: center; width: 100%; max-width: 74px; min-height: 28px; height: var(--bar-size); color: white; background: var(--accent); border-radius: 5px 5px 0 0; transform-origin: bottom; animation: studio-grow 320ms ease-out; }
+    .studio-column strong { font-size: clamp(9px, 1.6vw, 12px); margin-top: 4px; white-space: nowrap; }
+    .studio-chart li:last-child .studio-column { background: var(--ink); }
+    .studio-month { color: var(--muted); font: 11px var(--mono); }
+    .studio summary { cursor: pointer; font-weight: 700; color: var(--accent); font-size: 13px; margin-top: 16px; }
+    .studio table { border-collapse: collapse; width: 100%; text-align: left; margin-top: 7px; font-size: 13px; }
+    .studio th, .studio td { border-bottom: 1px solid var(--line); padding: 5px 8px; }
+    .studio th:last-child, .studio td:last-child { text-align: right; }
+    @keyframes studio-grow { from { transform: scaleY(.1); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+    @media (max-width: 680px) {
+      .demo { padding-block: 35px 45px; }
+      .studio { grid-template-columns: 1fr; }
+      .studio-config, .studio-output { padding: 14px; }
+      .studio-chart li { grid-template-rows: 105px auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { .studio-column { animation: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to demo</a>
+  <header class="header wrap">
+    <a class="brand" href="./" aria-label="Portfolio home">TS<span>.</span></a>
+    <nav aria-label="Demo navigation"><a href="./#professional">← Back to projects</a></nav>
+    <span></span>
+  </header>
+  <main id="main" class="demo wrap">
+    <p class="eyebrow"><i></i> INTERACTIVE PORTFOLIO DEMO</p>
+    <h1>Dashboard Studio<span>.</span></h1>
+    <p class="lead">Choose a metric and region, then build a dashboard. This preview uses fictional retail data.</p>
+
+    <section class="studio" aria-label="Dashboard builder">
+      <form class="studio-config" id="dashboard-controls">
+        <h2>Configure view</h2>
+        <label for="dashboard-metric">Metric
+          <select id="dashboard-metric" name="metric">
+            <option value="revenue">Revenue</option>
+            <option value="orders">Orders</option>
+          </select>
+        </label>
+        <label for="dashboard-region">Region
+          <select id="dashboard-region" name="region">
+            <option value="all">All regions</option>
+            <option value="north">North</option>
+            <option value="south">South</option>
+            <option value="west">West</option>
+          </select>
+        </label>
+        <button class="tour-launch" type="submit">Build dashboard <span aria-hidden="true">→</span></button>
+      </form>
+
+      <section class="studio-output" aria-labelledby="dashboard-heading">
+        <div class="studio-head">
+          <div>
+            <h2 id="dashboard-heading">Retail performance</h2>
+            <p class="studio-note" id="dashboard-context"></p>
+          </div>
+          <span class="topic">Sample data</span>
+        </div>
+        <p class="sr-only" id="dashboard-status" role="status"></p>
+        <dl class="studio-metrics">
+          <div><dt>Total</dt><dd id="dashboard-total"></dd></div>
+          <div><dt>Best month</dt><dd id="dashboard-peak"></dd></div>
+          <div><dt>Since January</dt><dd id="dashboard-change"></dd></div>
+        </dl>
+        <ol class="studio-chart" id="dashboard-chart" aria-hidden="true"></ol>
+        <details>
+          <summary>View chart data</summary>
+          <table><caption class="sr-only">Monthly results</caption><thead><tr><th scope="col">Month</th><th scope="col" id="dashboard-column">Revenue</th></tr></thead><tbody id="dashboard-rows"></tbody></table>
+        </details>
+      </section>
+    </section>
+    <noscript><p>Enable JavaScript to try the interactive demo.</p></noscript>
+  </main>
+  <script>
+    'use strict';
+
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+    const sampleData = {
+      north: { revenue: [8200, 9100, 8600, 10300, 11500, 12400], orders: [118, 126, 121, 137, 149, 155] },
+      south: { revenue: [6500, 7100, 7900, 7700, 8100, 8800], orders: [92, 102, 108, 105, 111, 117] },
+      west: { revenue: [9100, 8600, 10200, 11200, 11000, 13600], orders: [123, 112, 133, 142, 138, 169] },
+    };
+    const number = new Intl.NumberFormat('en-US');
+    const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    const controls = document.getElementById('dashboard-controls');
+    const metricSelect = document.getElementById('dashboard-metric');
+    const regionSelect = document.getElementById('dashboard-region');
+    const chart = document.getElementById('dashboard-chart');
+    const rows = document.getElementById('dashboard-rows');
+
+    function renderDashboard(announce) {
+      const metric = metricSelect.value;
+      const region = regionSelect.value;
+      const regions = region === 'all' ? Object.values(sampleData) : [sampleData[region]];
+      const values = months.map((_, index) => regions.reduce((sum, entry) => sum + entry[metric][index], 0));
+      const total = values.reduce((sum, value) => sum + value, 0);
+      const peak = Math.max(...values);
+      const change = Math.round((values.at(-1) / values[0] - 1) * 100);
+      const metricLabel = metricSelect.selectedOptions[0].textContent;
+      const regionLabel = regionSelect.selectedOptions[0].textContent;
+      const format = metric === 'revenue' ? currency : number;
+
+      document.getElementById('dashboard-context').textContent = metricLabel + ' · ' + regionLabel + ' · Jan–Jun';
+      document.getElementById('dashboard-total').textContent = format.format(total);
+      document.getElementById('dashboard-peak').textContent = months[values.indexOf(peak)];
+      document.getElementById('dashboard-change').textContent = (change >= 0 ? '+' : '') + change + '%';
+      document.getElementById('dashboard-column').textContent = metricLabel;
+
+      chart.replaceChildren();
+      rows.replaceChildren();
+      values.forEach((value, index) => {
+        const item = document.createElement('li');
+        const bar = document.createElement('div');
+        bar.className = 'studio-bar';
+        const column = document.createElement('div');
+        column.className = 'studio-column';
+        column.style.setProperty('--bar-size', (value / peak * 100) + '%');
+        const barLabel = document.createElement('strong');
+        barLabel.textContent = metric === 'revenue' ? '$' + (value / 1000).toFixed(1) + 'k' : number.format(value);
+        const month = document.createElement('span');
+        month.className = 'studio-month';
+        month.textContent = months[index];
+        column.append(barLabel);
+        bar.append(column);
+        item.append(bar, month);
+        chart.append(item);
+
+        const row = rows.insertRow();
+        const rowLabel = document.createElement('th');
+        rowLabel.scope = 'row';
+        rowLabel.textContent = months[index];
+        row.append(rowLabel);
+        row.insertCell().textContent = format.format(value);
+      });
+
+      if (announce) {
+        document.getElementById('dashboard-status').textContent =
+          'Dashboard updated for ' + regionLabel + '. Total ' + metricLabel.toLowerCase() + ': ' + format.format(total) + '.';
+      }
+    }
+
+    controls.addEventListener('submit', event => {
+      event.preventDefault();
+      renderDashboard(true);
+    });
+    renderDashboard(false);
+  </script>
+</body>
+</html>
