@@ -65,6 +65,7 @@ h2 { font-size: clamp(32px, 4.7vw, 58px); letter-spacing: -.065em; line-height: 
 .card:nth-child(3n+3) .card-icon { color: #374968; background: #e9edf8; }
 .card h3 { font-size: 20px; letter-spacing: -.035em; line-height: 1.2; }
 .card p, .repo p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+.card .project-role { color: var(--accent); font-weight: 700; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: 14px 0 16px; }
 .tags li, .topic { padding: 4px 7px; border-radius: 4px; background: #eef2e9; color: #385748; font: 11px/1.25 var(--mono); }
 .card-link { margin-top: auto; font-size: 13px; color: var(--accent); font-weight: 750; }

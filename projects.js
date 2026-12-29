@@ -59,6 +59,15 @@ function repositoryLink(project, label, className) {
   return link;
 }
 
+function productLink(project) {
+  const link = element('a', 'card-link', project.productLabel + ' ');
+  link.href = project.productUrl;
+  const arrow = element('span', '', '↗');
+  arrow.setAttribute('aria-hidden', 'true');
+  link.append(arrow);
+  return link;
+}
+
 const tour = document.getElementById('tour');
 const tourTitle = document.getElementById('tour-title');
 const tourKind = document.getElementById('tour-kind');
@@ -114,9 +123,10 @@ function openTour(project) {
   stopPlayback();
   activeSteps = projectTours[project.repo || project.key] || [];
   tourTitle.textContent = project.title;
-  tourKind.textContent = project.repo ? 'Project tour' : 'Professional project overview';
+  tourKind.textContent = project.role || (project.repo ? 'Project tour' : 'Professional project overview');
   tourSource.replaceChildren();
   if (project.repo) tourSource.append(repositoryLink(project, 'View source on GitHub', 'card-link'));
+  if (project.productUrl) tourSource.append(productLink(project));
   tourControls.hidden = activeSteps.length < 2;
   tourSteps.hidden = !activeSteps.length;
   tourSteps.replaceChildren();
@@ -183,6 +193,15 @@ motionPreference.addEventListener('change', () => {
 });
 
 const professionalProjects = [
+  { key: 'joboro-ai', title: 'Joboro AI', icon: '⌘', role: 'AI Lead · Apptimus Tech',
+    description: 'I led the AI work for Joboro, a live applicant tracking platform that helps hiring teams screen, interview, and shortlist candidates.',
+    stack: ['AI agents', 'Applicant tracking', 'Conversational AI'],
+    productUrl: 'https://joboro.ai/', productLabel: 'Visit Joboro AI' },
+  { key: 'dashboard-studio', title: 'Dashboard Studio', icon: '▥', role: 'Sole project owner · Apptimus Tech',
+    description: 'I built and handled this visual dashboard project end to end. The link opens the dashboard in the live application.',
+    stack: ['Visual dashboards'],
+    productUrl: 'https://web-gen-ai.apptimus.lk/dashboards/7f035194-df6c-4dff-8664-37b7a7b93f4a',
+    productLabel: 'Open dashboard (sign-in required)' },
   { key: 'recruitment', title: 'Multi-Agent Recruitment System', icon: '⌘',
     description: 'An orchestrated agent workflow for candidate sourcing, CV screening, and automated shortlisting.',
     stack: ['LangGraph', 'CrewAI', 'LLMs'] },
@@ -216,7 +235,10 @@ function projectCard(project) {
     link.setAttribute('aria-label', 'View ' + project.title + ' repository on GitHub');
     actions.append(link);
   }
-  card.append(icon, element('h3', '', project.title), element('p', '', project.description), tags, actions);
+  if (project.productUrl) actions.append(productLink(project));
+  card.append(icon, element('h3', '', project.title));
+  if (project.role) card.append(element('p', 'project-role', project.role));
+  card.append(element('p', '', project.description), tags, actions);
   return card;
 }
 

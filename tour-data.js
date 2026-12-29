@@ -161,6 +161,15 @@ const projectTours = {
     ['Read the starter app', 'This reference repository includes a small Streamlit script and its Python requirements.'],
     ['Try hosting the example', 'The sample is designed as a minimal project for exploring Streamlit hosting.'],
   ],
+  'joboro-ai': [
+    ['Lead the AI work', 'I led the AI work at Apptimus Tech for Joboro, a live applicant tracking platform for hiring teams.'],
+    ['Screen and interview', 'Hiring teams can use Joboro’s AI-assisted screening and interviews to assess candidates as they move through the hiring pipeline.'],
+    ['Review the shortlist', 'The platform helps recruiters review assessments and identify candidates to advance to later interviews.'],
+  ],
+  'dashboard-studio': [
+    ['Own the project end to end', 'I handled the full Dashboard Studio project independently at Apptimus Tech.'],
+    ['Deliver a visual dashboard', 'The result is a dashboard in the live Dashboard Studio application. Use the dashboard link to open it with an authorized account.'],
+  ],
   recruitment: [
     ['Source candidates', 'The recruitment workflow uses specialized agents to handle different stages, starting with candidate sourcing.'],
     ['Screen CVs', 'The workflow applies structured prompts and orchestration logic to keep screening consistent across candidate profiles.'],
