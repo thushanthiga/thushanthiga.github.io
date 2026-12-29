@@ -2,12 +2,12 @@
 
 const topics = ['All', 'AI & agents', 'ERP & apps', 'Data engineering', 'ML & research', 'Utilities & coursework', 'Empty'];
 const projects = [
-  { repo: 'customer-support', title: 'ERP Support Copilot', topic: 1, description: 'A support assistant with hierarchical Markdown chunking, vector retrieval, cited answers, and read-only access to tenant data.', stack: ['Django REST Framework', 'Next.js', 'RAG'], featured: 1, icon: '▤' },
-  { repo: 'Banking_chatbot', title: 'Securities Chatbot & CRM', topic: 1, description: 'A multilingual support chatbot that answers FAQs with retrieval, qualifies leads through conversation, and provides a staff copilot.', stack: ['FastAPI', 'LangGraph', 'Next.js'], featured: 2, icon: '◈' },
-  { repo: 'Enterprise-RAG-system-', title: 'Enterprise RAG System', topic: 1, description: 'A locally runnable retrieval application with a FastAPI backend, Streamlit interface, and Ollama model serving.', stack: ['FastAPI', 'Streamlit', 'Ollama'], featured: 3, icon: '▦' },
-  { repo: 'personalized-llm', title: 'Local AI Chatbot', topic: 4, description: 'A local chatbot project exploring retrieval and knowledge distillation, with support for ingesting files, URLs, and text.', stack: ['Ollama', 'RAG', 'Distillation'], featured: 4, icon: '⌘' },
-  { repo: 'ELT_large_db-ranking', title: 'Database Table Intelligence', topic: 3, description: 'Inspects schemas, infers table relationships, and ranks tables for analytics readiness. Includes generic and Snowflake implementations.', stack: ['Python', 'Snowflake', 'ELT'], featured: 5, icon: '▥' },
-  { repo: 'Optimization_Methods_logistics', title: 'FMCG Logistics Optimization', topic: 4, description: 'Models delivery routes across 75 Sri Lankan locations using multiple depots, a mixed fleet, and delivery time windows.', stack: ['Vehicle routing', 'Optimization', 'Python'], featured: 6, icon: '◎' },
+  { repo: 'customer-support', title: 'ERP Support Copilot', topic: 1, description: 'A support assistant with hierarchical Markdown chunking, vector retrieval, cited answers, and read-only access to tenant data.', stack: ['Django REST Framework', 'Next.js', 'RAG'], featured: 1 },
+  { repo: 'Banking_chatbot', title: 'Securities Chatbot & CRM', topic: 1, description: 'A multilingual support chatbot that answers FAQs with retrieval, qualifies leads through conversation, and provides a staff copilot.', stack: ['FastAPI', 'LangGraph', 'Next.js'], featured: 2 },
+  { repo: 'Enterprise-RAG-system-', title: 'Enterprise RAG System', topic: 1, description: 'A locally runnable retrieval application with a FastAPI backend, Streamlit interface, and Ollama model serving.', stack: ['FastAPI', 'Streamlit', 'Ollama'], featured: 3 },
+  { repo: 'personalized-llm', title: 'Local AI Chatbot', topic: 4, description: 'A local chatbot project exploring retrieval and knowledge distillation, with support for ingesting files, URLs, and text.', stack: ['Ollama', 'RAG', 'Distillation'], featured: 4 },
+  { repo: 'ELT_large_db-ranking', title: 'Database Table Intelligence', topic: 3, description: 'Inspects schemas, infers table relationships, and ranks tables for analytics readiness. Includes generic and Snowflake implementations.', stack: ['Python', 'Snowflake', 'ELT'], featured: 5 },
+  { repo: 'Optimization_Methods_logistics', title: 'FMCG Logistics Optimization', topic: 4, description: 'Models delivery routes across 75 Sri Lankan locations using multiple depots, a mixed fleet, and delivery time windows.', stack: ['Vehicle routing', 'Optimization', 'Python'], featured: 6 },
   { repo: 'Test-samples', title: 'Applied AI Engineering Samples', topic: 1, description: 'Examples of cited RAG, structured outputs, evaluation, local inference, tracing, and human approval.' },
   { repo: 'databricks-and-dbt-', title: 'dbt & Databricks E-commerce Project', topic: 3, description: 'A reference e-commerce analytics pipeline for orders, customers, products, and line items.' },
   { repo: 'jewelry-notes', title: 'Jewelry BI Notes', topic: 2, description: 'Django jewelry business-intelligence files and an HTML reference page.' },
@@ -111,7 +111,6 @@ function showStep(index) {
     const button = item.firstElementChild;
     if (stepIndex === index) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
-    item.classList.toggle('completed', stepIndex < index);
   });
   tourBack.disabled = index === 0;
   const lastStep = index === activeSteps.length - 1;
@@ -201,51 +200,38 @@ motionPreference.addEventListener('change', () => {
 });
 
 const professionalProjects = [
-  { key: 'joboro-ai', title: 'Joboro AI', icon: '⌘', role: 'AI Lead · Apptimus Tech',
+  { key: 'joboro-ai', title: 'Joboro AI', role: 'AI Lead · Apptimus Tech',
     description: 'I led the AI work for Joboro, a live applicant tracking platform that helps hiring teams screen, interview, and shortlist candidates.',
     stack: ['AI agents', 'Applicant tracking', 'Conversational AI'],
     productUrl: 'https://joboro.ai/', productLabel: 'Visit Joboro AI' },
-  { key: 'dashboard-studio', title: 'Dashboard Studio', icon: '▥', role: 'Sole project owner · Apptimus Tech',
+  { key: 'dashboard-studio', title: 'Dashboard Studio', role: 'Sole project owner · Apptimus Tech',
     description: 'I built and delivered this visual dashboard project end to end. Try the interactive preview with sample data.',
     stack: ['Visual dashboards'],
     demoUrl: 'dashboard-demo.html',
     productUrl: 'https://web-gen-ai.apptimus.lk/dashboards/7f035194-df6c-4dff-8664-37b7a7b93f4a',
     productLabel: 'Open dashboard (sign-in required)' },
-  { key: 'recruitment', title: 'Multi-Agent Recruitment System', icon: '⌘',
+  { key: 'recruitment', title: 'Multi-Agent Recruitment System',
     description: 'An orchestrated agent workflow for candidate sourcing, CV screening, and automated shortlisting.',
     stack: ['LangGraph', 'CrewAI', 'LLMs'] },
-  { key: 'legal-assistant', title: 'LegalMind AI', icon: '▤',
+  { key: 'legal-assistant', title: 'LegalMind AI',
     description: 'An on-premises legal assistant for research, drafting, and question answering over confidential documents.',
     stack: ['FastAPI', 'LangChain', 'Ollama', 'ChromaDB'] },
-  { key: 'support-assistant', title: '24/7 AI Customer Support Assistant', icon: '◈',
+  { key: 'support-assistant', title: '24/7 AI Customer Support Assistant',
     description: 'A conversation-based support assistant that retrieves enterprise knowledge to answer recurring ERP and business-data questions.',
     stack: ['Python', 'LLMs', 'RAG'] },
-  { key: 'interview-platform', title: 'Real-Time AI Interview Platform', icon: '◎',
+  { key: 'interview-platform', title: 'Real-Time AI Interview Platform',
     description: 'Conversational processing and evaluation workflows for real-time interview assessment.',
     stack: ['Python', 'LLMs', 'Conversational AI'] },
-  { key: 'business-intelligence', title: 'AI Business Intelligence Platform', icon: '▦',
+  { key: 'business-intelligence', title: 'AI Business Intelligence Platform',
     description: 'An analytics platform combining ETL, APIs, and machine learning for customer and demand insights.',
     stack: ['Python', 'Django REST Framework', 'PostgreSQL', 'React'] },
-  { key: 'erp-warehouse', title: 'ERP Analytics & Data Warehouse', icon: '▥',
+  { key: 'erp-warehouse', title: 'ERP Analytics & Data Warehouse',
     description: 'An incremental ERP-to-ClickHouse pipeline with analytics and REST APIs for reporting, forecasting, and recommendations.',
     stack: ['Python', 'ClickHouse', 'dbt', 'FastAPI'] },
 ];
 
 function projectCard(project) {
   const card = element('article', 'card');
-  const illustrations = {
-    'joboro-ai': 'agents',
-    'dashboard-studio': 'charts',
-    recruitment: 'agents',
-    'legal-assistant': 'retrieval',
-    'support-assistant': 'conversation',
-    'interview-platform': 'conversation',
-    'business-intelligence': 'charts',
-    'erp-warehouse': 'retrieval',
-  };
-  const visual = project.key ? element('div', 'card-cover card-cover-' + illustrations[project.key]) :
-    element('div', 'card-icon', project.icon);
-  visual.setAttribute('aria-hidden', 'true');
   if (project.key) card.id = project.key;
   const tags = element('ul', 'tags');
   for (const name of project.stack) tags.append(element('li', '', name));
@@ -258,7 +244,7 @@ function projectCard(project) {
     actions.append(link);
   }
   if (project.productUrl) actions.append(productLink(project));
-  card.append(visual, element('h3', '', project.title));
+  card.append(element('h3', '', project.title));
   if (project.role) card.append(element('p', 'project-role', project.role));
   card.append(element('p', '', project.description), tags, actions);
   return card;
